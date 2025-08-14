@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/plantilla :: head}">
+    <title>La vaca</title>
+    <meta charset="UTF-8"/>
+</head>
+<body>
+<header th:replace="~{layout/plantilla :: header}"/>
+
+<section class="position-relative" style="height: 100vh; overflow: hidden;">
+
+    <img th:src="@{/image/cinema-theater-screen-red-interior-mdii641t9soyox58.jpg}" alt="Fondo" 
+         class="w-100 h-100 position-absolute top-0 start-0" 
+         style="object-fit: cover; z-index: 0;"/>
+
+  
+
+ <div class="container h-100 d-flex justify-content-center align-items-center position-relative" style="z-index: 2;">
+    <div class="px-5 py-4 bg-white rounded-4" style="max-width: 450px; width: 100%;">
+        <form method="POST" th:action="@{/login}">
+            <h2 class="fw-bold mb-4 text-center" style="font-size: 2.5rem; font-style: italic; color: black;">
+                Bienvenido
+            </h2>
+            <p class="text-center" style="font-size: 1.1rem; margin-bottom: 2rem;">
+                ¿Eres nuevo?
+                <a th:href="@{/registro/nuevo}" style="color: black; font-weight: bold; text-decoration: underline;">Crea tu cuenta</a>
+            </p>
+            <div class="form-outline mb-4">
+                <label class="form-label fw-bold" for="username" style="font-size: 1.1rem; color: black;">
+                    Correo Electrónico / Usuario
+                </label>
+                <input type="text" id="username" name="username" class="form-control form-control-lg" style="height: 50px; font-size: 1rem;" />
+            </div>
+            <div class="form-outline mb-4">
+                <label class="form-label fw-bold" for="password" style="font-size: 1.1rem; color: black;">Contraseña</label>
+                <input type="password" id="password" name="password" class="form-control form-control-lg" style="height: 50px; font-size: 1rem;" />
+                <div class="text-end mt-2">
+                    <a class="text-black" style="font-size: 0.9rem; text-decoration: underline;">¿Olvidaste tu contraseña?</a>
+                </div>
+            </div>
+            <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" value="" id="rememberMe" style="transform: scale(1.2);">
+                <label class="form-check-label" for="rememberMe" style="font-size: 1rem; margin-left: 8px; color: black;">
+                    Recuérdame
+                </label>
+            </div>
+            <div class="pt-1 mb-4">
+                <button class="btn btn-light btn-lg fw-bold w-100" type="submit" style="height: 50px; font-size: 1.1rem;">
+                    Iniciar Sesión
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<footer th:replace="~{layout/plantilla :: footer}"/>
+</body>
+</html>

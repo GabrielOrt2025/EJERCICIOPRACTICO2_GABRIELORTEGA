@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:fragment="head">
+        <title>Cine</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/> 
+        <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet"/>
+        <link th:href="@{/webjars/font-awesome/css/all.css}" rel="stylesheet"/>
+        <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+        <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>    
+
+        <style>
+            body {
+                background-color: #001f3f; /* azul oscuro */
+                color: white;
+            }
+            main {
+                background-color: transparent !important;
+            }
+        </style>
+    </head>
+
+    <body th:fragment="body" class="d-flex flex-column" style="min-height: 100vh;">
+
+        <header th:fragment="header">
+            <nav class="navbar navbar-expand navbar-dark bg-dark">
+                <div class="container-fluid">
+
+                    <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                        <img th:src="@{/image/palomita.jpg}" alt="Vaca" width="40" height="40" class="me-2" />
+                    </a>
+
+                    <div class="navbar-nav mx-auto">
+                        <a class="nav-link text-white px-3" th:href="@{/pelicula/listado}">Peliculas</a>
+                        <div sec:authorize="hasRole('ROLE_ADMIN')">
+                            <a class="nav-link text-white px-3" th:href="@{/usuario/listado}">Usuarios</a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <a th:href="@{/carrito/listado}" class="text-white me-3">
+                            <i class="fas fa-shopping-cart fa-lg"></i>
+                        </a>
+                        <a th:href="@{/login}" class="text-white">
+                            <i class="fas fa-user fa-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main th:fragment="main" class="flex-grow-1 w-100 text-center" style="padding: 0; margin: 0;">
+            <video width="640" height="360" controls>
+                <source th:src="@{/video/¡Bienvenido al Canal Oficial de Walt Disney Studios Latinoamérica en Youtube!.mp4}" type="video/mp4">
+                    Tu navegador no soporta la etiqueta de video.
+            </video>
+            <div id="carouselExampleIndicators" class="carousel slide mb-0" data-bs-ride="false" style="width: 100%;">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Video 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Video 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Video 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <video class="d-block w-100" style="height: 80vh; object-fit: cover;" autoplay muted loop>
+                            <source th:src="@{/video/video1.mp4}" type="video/mp4"/>
+                        </video>
+                    </div>
+                    <div class="carousel-item">
+                        <video class="d-block w-100" style="height: 80vh; object-fit: cover;" autoplay muted loop>
+                            <source th:src="@{/video/video2.mp4}" type="video/mp4"/>
+                        </video>
+                    </div>
+                    <div class="carousel-item">
+                        <video class="d-block w-100" style="height: 80vh; object-fit: cover;" autoplay muted loop>
+                            <source th:src="@{/video/video3.mp4}" type="video/mp4"/>
+                        </video>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </main>       
+
+        <footer th:fragment="footer">
+            <div class="navbar navbar-dark bg-dark text-white p-3">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-envelope-fill" style="font-size: 1.5rem; margin-right: 10px;"></i>
+                        <div>
+                            <p class="mb-0 fst-italic">¿Necesitas ayuda?</p>
+                            <p class="mb-0">Enviar e-mail</p>
+                        </div>
+                    </div>
+                    <div>
+                        <i class="bi bi-snapchat" style="font-size: 1.5rem; margin-left: 15px;"></i>
+                        <i class="bi bi-facebook" style="font-size: 1.5rem; margin-left: 15px;"></i>
+                        <i class="bi bi-whatsapp" style="font-size: 1.5rem; margin-left: 15px;"></i>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </body>  
+</html>

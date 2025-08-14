@@ -1,0 +1,218 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head th:replace="~{layout/plantilla :: head}">
+    <title>Películas</title>
+</head>
+<body>
+
+    <section th:fragment="botonesAgregar" class="py-4 mb-4 bg-light">
+        <div class="container text-center">
+           <div sec:authorize="hasRole('ROLE_ADMIN')">
+            <button type="button" class="btn btn-primary btn-lg"
+                    data-bs-toggle="modal"
+                    data-bs-target="#agregarPelicula">
+                <i class="fas fa-plus"></i> [[#{pelicula.agregar}]]
+            </button>
+           </div>
+        </div>
+    </section>
+
+    <section th:fragment="agregarPelicula">
+        <div class="modal fade" id="agregarPelicula" tabindex="-1" aria-labelledby="agregarPeliculaLabel" aria-hidden="true">
+            <div class="modal-dialog modal-md">
+                <div class="modal-content">
+                    <div class="modal-header bg-info text-white">
+                        <h5 class="modal-title" id="agregarPeliculaLabel">[[#{pelicula.agregar}]]</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+
+                    <form th:action="@{/pelicula/guardar}" th:object="${pelicula}" method="POST" class="was-validated" enctype="multipart/form-data">
+                        <input type="hidden" name="nuevaImagen" value="SI"/>
+
+                        <div class="modal-body">
+                            <!-- Género -->
+                            <div class="mb-3">
+                                <label for="idGenero">[[#{pelicula.genero}]]</label>
+                                <select th:field="*{genero.idGenero}" class="form-select" required>
+                                    <option th:each="g : ${generos}" th:value="${g.idGenero}" th:text="${g.descripcion}"></option>
+                                </select>
+                            </div>
+
+                            <!-- Título -->
+                            <div class="mb-3">
+                                <label for="titulo">[[#{pelicula.titulo}]]</label>
+                                <input type="text" th:field="*{titulo}" id="titulo" class="form-control" placeholder="Título" required/>
+                            </div>
+
+                            <!-- Sinopsis -->
+                            <div class="mb-3">
+                                <label for="sinopsis">[[#{pelicula.sinopsis}]]</label>
+                                <textarea th:field="*{sinopsis}" id="sinopsis" class="form-control" rows="3" placeholder="Sinopsis"></textarea>
+                            </div>
+
+                            <!-- Precio entrada -->
+                            <div class="mb-3">
+                                <label for="precioEntrada">[[#{pelicula.precio}]]</label>
+                                <input type="number" step="0.01" min="0" th:field="*{precioEntrada}" id="precioEntrada" class="form-control" required/>
+                            </div>
+
+                            <!-- Boletos disponibles -->
+                            <div class="mb-3">
+                                <label for="boletosDisponibles">[[#{pelicula.boletos}]]</label>
+                                <input type="number" min="0" th:field="*{boletosDisponibles}" id="boletosDisponibles" class="form-control" required/>
+                            </div>
+
+                            <!-- Imagen -->
+                            <div class="mb-3">
+                                <label for="imagenFile">[[#{pelicula.imagen}]]</label>
+                                <input type="file" name="imagenFile" id="imagenFile" class="form-control" accept="image/*"/>
+                            </div>
+
+                            <!-- Activo -->
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" th:field="*{activo}" id="activo"/>
+                                <label class="form-check-label" for="activo">[[#{pelicula.activo}]]</label>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section th:fragment="listadoPeliculas">
+        <div class="container py-4">
+            <div class="row mb-4">
+                <div class="col text-center">
+                    <h2 class="fw-bold text-primary">[[#{pelicula.listado}]]</h2>
+                </div>
+            </div>
+
+            <div th:if="${peliculas != null and !peliculas.empty}">
+                <div class="row g-4">
+                    <div class="col-md-4" th:each="pelicula : ${peliculas}">
+                        <div class="card h-100 shadow-sm border-0 rounded-3">
+                            <img th:if="${pelicula.rutaImagen != null}" 
+                                 th:src="@{${pelicula.rutaImagen}}" 
+                                 class="card-img-top rounded-top" 
+                                 style="object-fit: cover; height: 200px;" 
+                                 alt="[[${pelicula.titulo}]]"/>
+                            <div class="card-body d-flex flex-column text-dark">
+                                <h5 class="card-title fw-bold mb-2">[[${pelicula.titulo}]]</h5>
+                                <p class="card-text mb-1"><strong>Género:</strong> [[${pelicula.genero.descripcion}]]</p>
+                                <p class="card-text mb-1"><strong>Sinopsis:</strong> [[${pelicula.sinopsis}]]</p>
+                                <p class="card-text mb-1"><strong>Precio:</strong> $[[${#numbers.formatDecimal(pelicula.precioEntrada, 1, 'DEFAULT', 2, 'DEFAULT')}]]</p>
+                                <p class="card-text mb-1"><strong>Boletos:</strong> [[${pelicula.boletosDisponibles}]]</p>
+                                <p class="card-text mb-2"><strong>Estado:</strong> <span th:text="${pelicula.activo} ? 'Activo' : 'Inactivo'"></span></p>
+
+                                <div class="mt-auto d-grid gap-2">
+                                    <a th:href="@{/carrito/agregar/}+${pelicula.idPelicula}" class="btn btn-warning btn-sm fw-bold">
+                                        <i class="fas fa-ticket-alt"></i> Reservar
+                                    </a>
+                                    <div sec:authorize="hasRole('ROLE_ADMIN')">
+                                    <a th:href="@{/pelicula/modificar/}+${pelicula.idPelicula}" class="btn btn-success btn-sm">
+                                        <i class="fas fa-edit"></i> Actualizar
+                                    </a>
+                                    <a th:href="@{/pelicula/eliminar/}+${pelicula.idPelicula}" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash"></i> Eliminar
+                                    </a>
+                                   </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center p-4" th:if="${peliculas == null or peliculas.empty}">
+                <span class="text-muted fw-bold">[[#{lista.vacia}]]</span>
+            </div>
+        </div>
+    </section>
+
+
+    <section th:fragment="editarPelicula">
+        <div class="row justify-content-center py-4">
+            <div class="col-md-8">
+                <form method="POST" th:action="@{/pelicula/guardar}" th:object="${pelicula}" class="was-validated" enctype="multipart/form-data">
+                    <input type="hidden" name="idPelicula" th:field="*{idPelicula}"/>
+                    <input type="hidden" name="rutaImagen" th:field="*{rutaImagen}"/>
+                    <input type="hidden" name="nuevaImagen" value="NO"/>
+
+                    <div class="card shadow-sm border-0 rounded-3">
+                        <div class="card-header bg-info text-white">
+                            <h5>[[#{accion.actualizar}]]</h5>
+                        </div>
+                        <div class="card-body text-dark">
+                            <!-- Género -->
+                            <div class="mb-3">
+                                <label for="idGenero">[[#{pelicula.genero}]]</label>
+                                <select th:field="*{genero.idGenero}" class="form-select">
+                                    <option th:each="g : ${generos}" th:value="${g.idGenero}" th:text="${g.descripcion}"></option>
+                                </select>
+                            </div>
+                            <!-- Título -->
+                            <div class="mb-3">
+                                <label for="titulo">[[#{pelicula.titulo}]]</label>
+                                <input type="text" th:field="*{titulo}" id="titulo" class="form-control" required/>
+                            </div>
+                            <!-- Sinopsis -->
+                            <div class="mb-3">
+                                <label for="sinopsis">[[#{pelicula.sinopsis}]]</label>
+                                <textarea th:field="*{sinopsis}" id="sinopsis" class="form-control" rows="3"></textarea>
+                            </div>
+                            <!-- Precio entrada -->
+                            <div class="mb-3">
+                                <label for="precioEntrada">[[#{pelicula.precio}]]</label>
+                                <input type="number" step="0.01" min="0" th:field="*{precioEntrada}" id="precioEntrada" class="form-control" required/>
+                            </div>
+                            <!-- Boletos disponibles -->
+                            <div class="mb-3">
+                                <label for="boletosDisponibles">[[#{pelicula.boletos}]]</label>
+                                <input type="number" min="0" th:field="*{boletosDisponibles}" id="boletosDisponibles" class="form-control" required/>
+                            </div>
+                            <!-- Imagen -->
+                            <div class="mb-3">
+                                <label for="imagenFile">[[#{pelicula.imagen}]]</label>
+                                <input type="file" name="imagenFile" id="imagenFile" class="form-control" accept="image/*"/>
+                            </div>
+                            <!-- Activo -->
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" th:field="*{activo}" id="activo"/>
+                                <label class="form-check-label" for="activo">[[#{pelicula.activo}]]</label>
+                            </div>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between">
+                            <a th:href="@{/pelicula/listado}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> [[#{accion.regresar}]]
+                            </a>
+                            <div class="d-flex gap-2">
+                                <a th:href="@{/pelicula/eliminar/}+${pelicula.idPelicula}" class="btn btn-danger">
+                                    <i class="fas fa-trash"></i> [[#{accion.eliminar}]]
+                                </a>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-check"></i> [[#{accion.guardar}]]
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
+
+
+
+
+
+
